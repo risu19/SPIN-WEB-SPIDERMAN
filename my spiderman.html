@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Spider-Man Flying</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#0d1b2a, #111827);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 500px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .web {
+      position: absolute;
+      width: 220px;
+      height: 260px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transform: rotate(12deg);
+      opacity: 0.5;
+    }
+
+    .web::before,
+    .web::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        linear-gradient(to right, transparent 49%, rgba(255,255,255,0.35) 50%, transparent 51%),
+        linear-gradient(to bottom, transparent 49%, rgba(255,255,255,0.35) 50%, transparent 51%);
+    }
+
+    .spider-man {
+      position: relative;
+      width: 200px;
+      height: 260px;
+      animation: swing 2.4s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes swing {
+      0% {
+        transform: rotate(-12deg) translateY(15px);
+      }
+      100% {
+        transform: rotate(12deg) translateY(-15px);
+      }
+    }
+
+    .head {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 72px;
+      height: 72px;
+      transform: translateX(-50%);
+      background: #f7f7f7;
+      border: 6px solid #1a1a1a;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .head::before,
+    .head::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      background: #111;
+      border-radius: 50%;
+    }
+
+    .head::before { left: 16px; }
+    .head::after { right: 16px; }
+
+    .mask {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      width: 38px;
+      height: 18px;
+      transform: translateX(-50%);
+      background: #d52b1e;
+      border-radius: 12px 12px 10px 10px;
+      z-index: 4;
+    }
+
+    .body {
+      position: absolute;
+      left: 50%;
+      top: 70px;
+      width: 92px;
+      height: 120px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #d90d1a 0%, #d90d1a 35%, #1a58d6 35%, #1a58d6 70%, #d90d1a 70%, #d90d1a 100%);
+      border: 5px solid #111;
+      border-radius: 30px 30px 20px 20px;
+      z-index: 2;
+    }
+
+    .belt {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      width: 96px;
+      height: 14px;
+      transform: translateX(-50%);
+      background: #111;
+      z-index: 5;
+      border-radius: 8px;
+    }
+
+    .arm {
+      position: absolute;
+      top: 82px;
+      width: 20px;
+      height: 100px;
+      background: #d90d1a;
+      border: 5px solid #111;
+      border-radius: 18px;
+      z-index: 1;
+    }
+
+    .arm.left {
+      left: 35px;
+      transform: rotate(28deg);
+    }
+
+    .arm.right {
+      right: 35px;
+      transform: rotate(-28deg);
+    }
+
+    .leg {
+      position: absolute;
+      top: 178px;
+      width: 24px;
+      height: 100px;
+      background: #1a58d6;
+      border: 5px solid #111;
+      border-radius: 18px;
+      z-index: 1;
+    }
+
+    .leg.left {
+      left: 72px;
+      transform: rotate(10deg);
+    }
+
+    .leg.right {
+      right: 72px;
+      transform: rotate(-10deg);
+    }
+
+    .shoe {
+      position: absolute;
+      bottom: -8px;
+      width: 48px;
+      height: 22px;
+      background: #111;
+      border-radius: 12px;
+    }
+
+    .shoe.left {
+      left: 60px;
+    }
+
+    .shoe.right {
+      right: 60px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      color: #ff3b3b;
+      text-shadow: 0 0 8px rgba(255, 59, 59, 0.7);
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 22px;
+      color: #dfe8f3;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="web"></div>
+
+    <div class="spider-man">
+      <div class="head">
+        <div class="mask"></div>
+      </div>
+
+      <div class="body"></div>
+      <div class="belt"></div>
+
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+
+      <div class="leg left"></div>
+      <div class="leg right"></div>
+
+      <div class="shoe left"></div>
+      <div class="shoe right"></div>
+    </div>
+  </div>
+
+  <h1>Spider-Man</h1>
+  <p>With great power, comes great responsibility.</p>
+</body>
+</html>
